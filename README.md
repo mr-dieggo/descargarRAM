@@ -1,6 +1,10 @@
 ﻿# ☁️ Cloud RAM — Descarga RAM desde la nube
 
+[![Netlify Status](https://api.netlify.com/api/v1/badges/5a23ea6c-2385-41e7-9b15-7d78920e1230/deploy-status)](https://app.netlify.com/projects/cloudram/deploys)
+
 Página satírica que simula un servicio para "descargar RAM desde la nube". Protocolos ficticios, testimonios inventados y una barra de progreso de descarga falsa.
+
+🔗 **Demo:** [cloudram.netlify.app](https://cloudram.netlify.app/)
 
 > ⚠️ **Esto es una broma.** No es posible descargar RAM.
 
