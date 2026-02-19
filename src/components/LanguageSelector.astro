@@ -1,0 +1,184 @@
+---
+---
+
+<div id="lang-modal" class="lang-modal">
+  <div class="lang-modal-backdrop"></div>
+  <div class="lang-modal-content">
+    <div class="lang-modal-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M2 12h20"/>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10A15.3 15.3 0 0 1 12 2z"/>
+      </svg>
+    </div>
+    <h2 class="lang-modal-title">Selecciona tu idioma</h2>
+    <p class="lang-modal-subtitle">Choose your language</p>
+    <div class="lang-options">
+      <button class="lang-btn" data-lang="es">
+        <span class="lang-flag">🇪🇸</span>
+        <span class="lang-name">Español</span>
+      </button>
+      <button class="lang-btn" data-lang="en">
+        <span class="lang-flag">🇺🇸</span>
+        <span class="lang-name">English</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .lang-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+  }
+
+  .lang-modal.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .lang-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: var(--bg-overlay);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .lang-modal-content {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: 3rem 2.5rem;
+    text-align: center;
+    box-shadow: var(--shadow-xl);
+    max-width: 420px;
+    width: 90%;
+    animation: modalIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes modalIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9) translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  .lang-modal-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 1.5rem;
+    background: var(--accent-glow);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-primary);
+  }
+
+  .lang-modal-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .lang-modal-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+  }
+
+  .lang-modal-subtitle {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+  }
+
+  .lang-options {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .lang-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem 2rem;
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-normal);
+    min-width: 140px;
+  }
+
+  .lang-btn:hover {
+    border-color: var(--accent-primary);
+    background: var(--accent-glow);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .lang-flag {
+    font-size: 2.5rem;
+    line-height: 1;
+  }
+
+  .lang-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  @media (max-width: 480px) {
+    .lang-modal-content {
+      padding: 2rem 1.5rem;
+    }
+    .lang-options {
+      flex-direction: column;
+    }
+    .lang-btn {
+      flex-direction: row;
+      min-width: unset;
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const modal = document.getElementById('lang-modal');
+    const storedLang = localStorage.getItem('cloudram-lang');
+
+    if (storedLang) {
+      modal?.classList.add('hidden');
+      setTimeout(() => { if (modal) modal.style.display = 'none'; }, 300);
+      document.dispatchEvent(new CustomEvent('langChanged', { detail: storedLang }));
+      return;
+    }
+
+    const buttons = modal?.querySelectorAll('.lang-btn');
+    buttons?.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = (btn as HTMLElement).dataset.lang || 'es';
+        localStorage.setItem('cloudram-lang', lang);
+        modal?.classList.add('hidden');
+        setTimeout(() => { if (modal) modal.style.display = 'none'; }, 300);
+        document.dispatchEvent(new CustomEvent('langChanged', { detail: lang }));
+      });
+    });
+  });
+</script>

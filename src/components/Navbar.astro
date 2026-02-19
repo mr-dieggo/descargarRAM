@@ -1,0 +1,306 @@
+---
+---
+
+<nav class="navbar" id="navbar">
+  <div class="container nav-container">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 32 32" fill="none">
+          <rect x="4" y="14" width="24" height="12" rx="2" stroke="currentColor" stroke-width="2"/>
+          <rect x="8" y="18" width="4" height="4" rx="0.5" fill="currentColor" opacity="0.7"/>
+          <rect x="14" y="18" width="4" height="4" rx="0.5" fill="currentColor" opacity="0.7"/>
+          <rect x="20" y="18" width="4" height="4" rx="0.5" fill="currentColor" opacity="0.7"/>
+          <path d="M16 6L20 14H12L16 6Z" fill="currentColor" opacity="0.5"/>
+          <path d="M16 3V6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M12 5L14 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+          <path d="M20 5L18 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+        </svg>
+      </div>
+      <span class="nav-logo-text">Cloud<span class="highlight">RAM</span></span>
+    </a>
+
+    <div class="nav-links" id="nav-links">
+      <a href="#carousel" class="nav-link" data-i18n="nav.home">Inicio</a>
+      <a href="#features" class="nav-link" data-i18n="nav.features">Características</a>
+      <a href="#download" class="nav-link" data-i18n="nav.download">Descargar</a>
+      <a href="#testimonials" class="nav-link" data-i18n="nav.testimonials">Testimonios</a>
+      <a href="#faq" class="nav-link" data-i18n="nav.faq">FAQ</a>
+      <a href="#contact" class="nav-link" data-i18n="nav.contact">Contacto</a>
+    </div>
+
+    <div class="nav-actions">
+      <button id="lang-switch" class="lang-switch" aria-label="Switch language">
+        <span class="lang-switch-text">ES</span>
+      </button>
+      <div id="theme-toggle-slot">
+        <slot name="theme-toggle" />
+      </div>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    transition: all var(--transition-normal);
+    height: 70px;
+    display: flex;
+    align-items: center;
+  }
+
+  .navbar.scrolled {
+    box-shadow: var(--shadow-md);
+  }
+
+  .nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-primary);
+    font-weight: 800;
+    font-size: 1.25rem;
+    text-decoration: none;
+  }
+
+  .nav-logo:hover {
+    color: var(--text-primary);
+  }
+
+  .nav-logo-icon {
+    width: 36px;
+    height: 36px;
+    color: var(--accent-primary);
+  }
+
+  .nav-logo-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .nav-logo-text .highlight {
+    color: var(--accent-primary);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .nav-link {
+    padding: 0.5rem 1rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    text-decoration: none;
+  }
+
+  .nav-link:hover {
+    color: var(--accent-primary);
+    background: var(--accent-glow);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .lang-switch {
+    width: 44px;
+    height: 44px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-normal);
+    color: var(--text-secondary);
+    font-weight: 700;
+    font-size: 0.75rem;
+  }
+
+  .lang-switch:hover {
+    background: var(--accent-glow);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+  }
+
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    padding: 0.5rem;
+    cursor: pointer;
+  }
+
+  .nav-hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--text-primary);
+    border-radius: 2px;
+    transition: all var(--transition-normal);
+  }
+
+  .nav-hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+  .nav-hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .nav-hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  @media (max-width: 768px) {
+    .nav-links {
+      position: fixed;
+      top: 70px;
+      left: 0;
+      right: 0;
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      flex-direction: column;
+      padding: 1rem;
+      border-bottom: 1px solid var(--border-color);
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: all var(--transition-normal);
+    }
+
+    .nav-links.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .nav-link {
+      width: 100%;
+      text-align: center;
+      padding: 0.75rem 1rem;
+    }
+
+    .nav-hamburger {
+      display: flex;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const navbar = document.getElementById('navbar');
+    const hamburger = document.getElementById('nav-hamburger');
+    const navLinks = document.getElementById('nav-links');
+    const langSwitch = document.getElementById('lang-switch');
+
+    // Scroll effect
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 10) {
+        navbar?.classList.add('scrolled');
+      } else {
+        navbar?.classList.remove('scrolled');
+      }
+    });
+
+    // Hamburger
+    hamburger?.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navLinks?.classList.toggle('open');
+    });
+
+    // Smooth scroll with easing on nav link click
+    function easeInOutCubic(t: number): number {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function smoothScrollTo(targetY: number, duration = 900) {
+      const startY = window.scrollY;
+      const diff = targetY - startY;
+      let startTime: number | null = null;
+
+      function step(timestamp: number) {
+        if (!startTime) startTime = timestamp;
+        const elapsed = timestamp - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easedProgress = easeInOutCubic(progress);
+
+        window.scrollTo(0, startY + diff * easedProgress);
+
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    navLinks?.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            const navbarHeight = navbar?.offsetHeight || 70;
+            const targetPosition = (target as HTMLElement).offsetTop - navbarHeight;
+            smoothScrollTo(targetPosition, 900);
+          }
+        }
+        hamburger?.classList.remove('active');
+        navLinks?.classList.remove('open');
+      });
+    });
+
+    // Language switch
+    langSwitch?.addEventListener('click', () => {
+      const current = localStorage.getItem('cloudram-lang') || 'es';
+      const next = current === 'es' ? 'en' : 'es';
+      localStorage.setItem('cloudram-lang', next);
+      document.dispatchEvent(new CustomEvent('langChanged', { detail: next }));
+    });
+
+    // Update button text on lang change
+    document.addEventListener('langChanged', ((e: CustomEvent) => {
+      const lang = e.detail;
+      const switchText = langSwitch?.querySelector('.lang-switch-text');
+      if (switchText) {
+        switchText.textContent = lang === 'es' ? 'ES' : 'EN';
+      }
+    }) as EventListener);
+
+    // Init lang button text
+    const initLang = localStorage.getItem('cloudram-lang') || 'es';
+    const switchText = langSwitch?.querySelector('.lang-switch-text');
+    if (switchText) {
+      switchText.textContent = initLang === 'es' ? 'ES' : 'EN';
+    }
+  });
+</script>

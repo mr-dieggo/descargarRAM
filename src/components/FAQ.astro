@@ -1,0 +1,118 @@
+---
+---
+
+<section id="faq" class="faq-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title" data-i18n="faq.sectionTitle">Preguntas frecuentes</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary class="faq-question" data-i18n="faq.q1.question">¿Es esto real?</summary>
+        <p class="faq-answer" data-i18n="faq.q1.answer">¡Por supuesto! Tan real como el WiFi orgánico y las descargas de CPU. Nuestra tecnología utiliza un protocolo propietario TCP/RAM™ que convierte los datos de la nube en memoria física mediante ondas electromagnéticas de baja frecuencia.</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question" data-i18n="faq.q2.question">¿Funciona en mi computador?</summary>
+        <p class="faq-answer" data-i18n="faq.q2.answer">Cloud RAM es compatible con cualquier dispositivo que tenga una pantalla y al menos un cable conectado. También funciona en microondas inteligentes y algunos tipos de calculadoras científicas.</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question" data-i18n="faq.q3.question">¿La RAM descargada es permanente?</summary>
+        <p class="faq-answer" data-i18n="faq.q3.answer">Sí, la RAM descargada se almacena permanentemente en tu disco duro emocional. Solo desaparece si apagas tu computador un viernes 13 durante luna llena.</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question" data-i18n="faq.q4.question">¿Cuánto cuesta?</summary>
+        <p class="faq-answer" data-i18n="faq.q4.answer">¡Es completamente gratis! Solo necesitas proporcionar tu número de tarjeta de crédi... es broma, es gratis de verdad. Nos financiamos vendiendo humo premium a inversores.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-section {
+    padding: 6rem 0;
+    background: var(--bg-primary);
+  }
+
+  .faq-list {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .faq-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all var(--transition-normal);
+  }
+
+  .faq-item:hover {
+    border-color: var(--accent-primary);
+  }
+
+  .faq-item[open] {
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent-primary);
+  }
+
+  .faq-question {
+    padding: 1.25rem 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: color var(--transition-fast);
+  }
+
+  .faq-question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-question::after {
+    content: '+';
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--text-tertiary);
+    transition: transform var(--transition-normal);
+    flex-shrink: 0;
+    margin-left: 1rem;
+  }
+
+  .faq-item[open] .faq-question::after {
+    transform: rotate(45deg);
+    color: var(--accent-primary);
+  }
+
+  .faq-question:hover {
+    color: var(--accent-primary);
+  }
+
+  .faq-answer {
+    padding: 0 1.5rem 1.25rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    font-size: 0.95rem;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 768px) {
+    .faq-section {
+      padding: 4rem 0;
+    }
+
+    .faq-question {
+      font-size: 0.95rem;
+    }
+  }
+</style>

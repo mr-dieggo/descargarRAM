@@ -1,0 +1,140 @@
+---
+---
+
+<section id="testimonials" class="testimonials-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title" data-i18n="testimonials.sectionTitle">Lo que dicen nuestros usuarios</h2>
+      <p class="section-subtitle" data-i18n="testimonials.sectionSubtitle">Miles de usuarios satisfechos en todo el mundo</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text" data-i18n="testimonials.t1.text">"Descargué 64 GB de RAM y ahora puedo abrir 3 pestañas de Chrome. ¡Increíble!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">CM</div>
+          <div class="author-info">
+            <span class="author-name" data-i18n="testimonials.t1.name">Carlos M.</span>
+            <span class="author-role" data-i18n="testimonials.t1.role">Profesional del Multitasking</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text" data-i18n="testimonials.t2.text">"Mi PC con Windows Vista ahora corre más rápido que un servidor de la NASA. Gracias Cloud RAM."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar avatar-2">MG</div>
+          <div class="author-info">
+            <span class="author-name" data-i18n="testimonials.t2.name">María G.</span>
+            <span class="author-role" data-i18n="testimonials.t2.role">Entusiasta del Gaming</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text" data-i18n="testimonials.t3.text">"Le descargué 32 GB a mi tostadora inteligente y ahora hace café también. 10/10."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar avatar-3">PL</div>
+          <div class="author-info">
+            <span class="author-name" data-i18n="testimonials.t3.name">Pedro L.</span>
+            <span class="author-role" data-i18n="testimonials.t3.role">Ingeniero de IoT</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials-section {
+    padding: 6rem 0;
+    background: var(--bg-secondary);
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .testimonial-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    transition: all var(--transition-normal);
+  }
+
+  .testimonial-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .testimonial-stars {
+    color: #f59e0b;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    letter-spacing: 0.15em;
+  }
+
+  .testimonial-text {
+    color: var(--text-primary);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .author-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  .avatar-2 {
+    background: linear-gradient(135deg, #10b981, #059669);
+  }
+
+  .avatar-3 {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+  }
+
+  .author-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .author-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+  }
+
+  .author-role {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+  }
+
+  @media (max-width: 768px) {
+    .testimonials-section {
+      padding: 4rem 0;
+    }
+
+    .testimonials-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

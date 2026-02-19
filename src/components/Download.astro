@@ -1,0 +1,670 @@
+﻿---
+---
+
+<section id="download" class="download-section">
+  <!-- Hidden SVG symbol for reuse -->
+  <svg style="display:none">
+    <symbol id="icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+    </symbol>
+  </svg>
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title" data-i18n="download.sectionTitle">Descarga tu RAM</h2>
+      <p class="section-subtitle" data-i18n="download.sectionSubtitle">Elige la cantidad que necesitas</p>
+    </div>
+
+    <!-- Protocol Selector -->
+    <div class="protocol-selector">
+      <span class="protocol-label" data-i18n="download.protocolLabel">Selecciona el protocolo</span>
+      <div class="protocol-toggle">
+        <button class="protocol-btn active" id="proto-v2" data-protocol="v2">
+          <span class="proto-version">CloudRAM v2.0</span>
+          <span class="proto-badge proto-recommended" data-i18n="download.v2badge">Recomendado</span>
+          <span class="proto-desc" data-i18n="download.v2desc">Hasta 64 GB Â· 3200 MHz Â· DDR4/DDR5</span>
+        </button>
+        <button class="protocol-btn" id="proto-v1" data-protocol="v1">
+          <span class="proto-version">CloudRAM v1.1</span>
+          <span class="proto-badge proto-legacy" data-i18n="download.v1badge">Legacy</span>
+          <span class="proto-desc" data-i18n="download.v1desc">Hasta 16 GB Â· 1600 MHz</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- v2.0 Grid -->
+    <div class="download-grid" id="grid-v2">
+      <!-- 4 GB -->
+      <div class="download-card">
+        <div class="card-amount">4 <span>GB</span></div>
+        <div class="card-specs">
+          <span class="card-spec"><span data-i18n="download.speed">Velocidad</span>: 3200 MHz</span>
+          <span class="card-spec"><span data-i18n="download.type">Tipo</span>: DDR4</span>
+        </div>
+        <button class="download-btn" data-ram="4">
+          <svg class="dl-icon-svg"><use href="#icon-download"/></svg>
+          <span data-i18n="download.buttonText">Descargar</span>
+        </button>
+      </div>
+      <!-- 8 GB -->
+      <div class="download-card">
+        <div class="card-amount">8 <span>GB</span></div>
+        <div class="card-specs">
+          <span class="card-spec"><span data-i18n="download.speed">Velocidad</span>: 3200 MHz</span>
+          <span class="card-spec"><span data-i18n="download.type">Tipo</span>: DDR4</span>
+        </div>
+        <button class="download-btn" data-ram="8">
+          <svg class="dl-icon-svg"><use href="#icon-download"/></svg>
+          <span data-i18n="download.buttonText">Descargar</span>
+        </button>
+      </div>
+      <!-- 16 GB -->
+      <div class="download-card popular">
+        <span class="card-badge" data-i18n="download.popular">Popular</span>
+        <div class="card-amount">16 <span>GB</span></div>
+        <div class="card-specs">
+          <span class="card-spec"><span data-i18n="download.speed">Velocidad</span>: 3200 MHz</span>
+          <span class="card-spec"><span data-i18n="download.type">Tipo</span>: DDR5</span>
+        </div>
+        <button class="download-btn btn-primary" data-ram="16">
+          <svg class="dl-icon-svg"><use href="#icon-download"/></svg>
+          <span data-i18n="download.buttonText">Descargar</span>
+        </button>
+      </div>
+      <!-- 32 GB -->
+      <div class="download-card">
+        <div class="card-amount">32 <span>GB</span></div>
+        <div class="card-specs">
+          <span class="card-spec"><span data-i18n="download.speed">Velocidad</span>: 3200 MHz</span>
+          <span class="card-spec"><span data-i18n="download.type">Tipo</span>: DDR5</span>
+        </div>
+        <button class="download-btn" data-ram="32">
+          <svg class="dl-icon-svg"><use href="#icon-download"/></svg>
+          <span data-i18n="download.buttonText">Descargar</span>
+        </button>
+      </div>
+      <!-- 64 GB -->
+      <div class="download-card premium">
+        <span class="card-badge badge-new" data-i18n="download.max">MÃ¡ximo</span>
+        <div class="card-amount">64 <span>GB</span></div>
+        <div class="card-specs">
+          <span class="card-spec"><span data-i18n="download.speed">Velocidad</span>: 3200 MHz</span>
+          <span class="card-spec"><span data-i18n="download.type">Tipo</span>: DDR5</span>
+        </div>
+        <button class="download-btn btn-premium" data-ram="64">
+          <svg class="dl-icon-svg"><use href="#icon-download"/></svg>
+          <span data-i18n="download.buttonText">Descargar</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- v1.1 Grid (hidden by default) -->
+    <div class="download-grid hidden" id="grid-v1">
+      <!-- 2 GB -->
+      <div class="download-card legacy-card">
+        <div class="card-amount">2 <span>GB</span></div>
+        <div class="card-specs">
+          <span class="card-spec"><span data-i18n="download.speed">Velocidad</span>: 1600 MHz</span>
+          <span class="card-spec"><span data-i18n="download.type">Tipo</span>: DDR3</span>
+        </div>
+        <button class="download-btn" data-ram="2">
+          <svg class="dl-icon-svg"><use href="#icon-download"/></svg>
+          <span data-i18n="download.buttonText">Descargar</span>
+        </button>
+      </div>
+      <!-- 4 GB -->
+      <div class="download-card legacy-card">
+        <div class="card-amount">4 <span>GB</span></div>
+        <div class="card-specs">
+          <span class="card-spec"><span data-i18n="download.speed">Velocidad</span>: 1600 MHz</span>
+          <span class="card-spec"><span data-i18n="download.type">Tipo</span>: DDR3</span>
+        </div>
+        <button class="download-btn" data-ram="4">
+          <svg class="dl-icon-svg"><use href="#icon-download"/></svg>
+          <span data-i18n="download.buttonText">Descargar</span>
+        </button>
+      </div>
+      <!-- 8 GB -->
+      <div class="download-card legacy-card popular">
+        <span class="card-badge" data-i18n="download.popular">Popular</span>
+        <div class="card-amount">8 <span>GB</span></div>
+        <div class="card-specs">
+          <span class="card-spec"><span data-i18n="download.speed">Velocidad</span>: 1600 MHz</span>
+          <span class="card-spec"><span data-i18n="download.type">Tipo</span>: DDR3</span>
+        </div>
+        <button class="download-btn btn-primary" data-ram="8">
+          <svg class="dl-icon-svg"><use href="#icon-download"/></svg>
+          <span data-i18n="download.buttonText">Descargar</span>
+        </button>
+      </div>
+      <!-- 16 GB -->
+      <div class="download-card legacy-card">
+        <div class="card-amount">16 <span>GB</span></div>
+        <div class="card-specs">
+          <span class="card-spec"><span data-i18n="download.speed">Velocidad</span>: 1600 MHz</span>
+          <span class="card-spec"><span data-i18n="download.type">Tipo</span>: DDR3</span>
+        </div>
+        <button class="download-btn" data-ram="16">
+          <svg class="dl-icon-svg"><use href="#icon-download"/></svg>
+          <span data-i18n="download.buttonText">Descargar</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Download Modal -->
+<div id="download-modal" class="dl-modal hidden">
+  <div class="dl-modal-backdrop"></div>
+  <div class="dl-modal-content">
+    <div class="dl-progress-container">
+      <div class="dl-icon">
+        <svg class="dl-icon-svg"><use href="#icon-download"/></svg>
+      </div>
+      <h3 id="dl-title">Descargando 16 GB de RAM...</h3>
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="dl-progress-bar"></div>
+      </div>
+      <p class="dl-percent" id="dl-percent">0%</p>
+      <div class="dl-stats" id="dl-stats">
+        <span class="dl-stat mono">0 MB / <span id="dl-total">16384</span> MB</span>
+        <span class="dl-stat mono" id="dl-speed">420.69 MB/s</span>
+      </div>
+    </div>
+    <div class="dl-complete hidden" id="dl-complete">
+      <div class="dl-complete-icon">âœ…</div>
+      <h3 id="dl-complete-title">Â¡Descarga completada!</h3>
+      <p id="dl-complete-text">Se han instalado 16 GB de RAM en tu computador. Reinicia para aplicar los cambios.</p>
+      <button class="dl-close-btn" id="dl-close-btn">OK</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .download-section {
+    padding: 6rem 0;
+    background: var(--bg-primary);
+  }
+
+  /* Protocol Selector */
+  .protocol-selector {
+    max-width: 700px;
+    margin: 0 auto 3rem;
+    text-align: center;
+  }
+
+  .protocol-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .protocol-toggle {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .protocol-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 1rem 1.75rem;
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-normal);
+    cursor: pointer;
+    flex: 1;
+    max-width: 300px;
+  }
+
+  .protocol-btn:hover {
+    border-color: var(--accent-primary);
+    background: var(--accent-glow);
+  }
+
+  .protocol-btn.active {
+    border-color: var(--accent-primary);
+    background: var(--accent-glow);
+    box-shadow: 0 0 0 1px var(--accent-primary), var(--shadow-md);
+  }
+
+  .proto-version {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text-primary);
+  }
+
+  .proto-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.15rem 0.6rem;
+    border-radius: var(--radius-full);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .proto-recommended {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+  }
+
+  .proto-legacy {
+    background: var(--text-tertiary);
+    color: var(--text-inverse);
+  }
+
+  .proto-desc {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+  }
+
+  .download-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .download-grid.hidden {
+    display: none;
+  }
+
+  .legacy-card {
+    border-color: var(--border-color);
+    opacity: 0.9;
+  }
+
+  .legacy-card .card-amount {
+    color: var(--text-secondary);
+  }
+
+  .download-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    position: relative;
+    transition: all var(--transition-normal);
+  }
+
+  .download-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .download-card.popular {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 1px var(--accent-primary), var(--shadow-md);
+  }
+
+  .download-card.premium {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 1px #f59e0b, var(--shadow-md);
+  }
+
+  .card-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent-primary);
+    color: white;
+    padding: 0.2rem 1rem;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .card-badge.badge-new {
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+  }
+
+  .card-amount {
+    font-size: 3rem;
+    font-weight: 900;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+  }
+
+  .card-amount span {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  .card-specs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .card-spec {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+
+  .download-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all var(--transition-normal);
+  }
+
+  .download-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .download-btn:hover {
+    background: var(--accent-glow);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+  }
+
+  .download-btn.btn-primary {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: white;
+  }
+
+  .download-btn.btn-primary:hover {
+    background: var(--accent-primary-hover);
+  }
+
+  .download-btn.btn-premium {
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    border: none;
+    color: white;
+  }
+
+  .download-btn.btn-premium:hover {
+    transform: scale(1.02);
+  }
+
+  /* Download Modal */
+  .dl-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s ease;
+  }
+
+  .dl-modal.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .dl-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: var(--bg-overlay);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .dl-modal-content {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: 2.5rem;
+    max-width: 450px;
+    width: 90%;
+    box-shadow: var(--shadow-xl);
+  }
+
+  .dl-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 1rem;
+    color: var(--accent-primary);
+    animation: bounce-down 1.5s ease-in-out infinite;
+  }
+
+  .dl-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  @keyframes bounce-down {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  .dl-progress-container {
+    text-align: center;
+  }
+
+  .dl-progress-container h3 {
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+  }
+
+  .progress-bar-container {
+    width: 100%;
+    height: 8px;
+    background: var(--bg-tertiary);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--accent-gradient);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+  }
+
+  .dl-percent {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+    margin: 1rem 0 0.5rem;
+  }
+
+  .dl-stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .dl-stat {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+
+  .dl-complete {
+    text-align: center;
+  }
+
+  .dl-complete.hidden {
+    display: none;
+  }
+
+  .dl-complete-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  .dl-complete h3 {
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .dl-complete p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .dl-close-btn {
+    padding: 0.75rem 2.5rem;
+    background: var(--accent-primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all var(--transition-normal);
+  }
+
+  .dl-close-btn:hover {
+    background: var(--accent-primary-hover);
+    transform: scale(1.05);
+  }
+
+  @media (max-width: 768px) {
+    .download-section {
+      padding: 4rem 0;
+    }
+
+    .download-grid {
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+
+    .card-amount {
+      font-size: 2.2rem;
+    }
+
+    .protocol-toggle {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .protocol-btn {
+      max-width: 100%;
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const modal = document.getElementById('download-modal');
+    const progressBar = document.getElementById('dl-progress-bar');
+    const percentText = document.getElementById('dl-percent');
+    const titleText = document.getElementById('dl-title');
+    const totalText = document.getElementById('dl-total');
+    const speedText = document.getElementById('dl-speed');
+    const progressContainer = modal?.querySelector('.dl-progress-container');
+    const completeSection = document.getElementById('dl-complete');
+    const completeTitle = document.getElementById('dl-complete-title');
+    const completeText = document.getElementById('dl-complete-text');
+    const closeBtn = document.getElementById('dl-close-btn');
+
+    const buttons = document.querySelectorAll('.download-btn');
+    const gridV2 = document.getElementById('grid-v2');
+    const gridV1 = document.getElementById('grid-v1');
+    const protoV2 = document.getElementById('proto-v2');
+    const protoV1 = document.getElementById('proto-v1');
+
+    // Protocol selector logic
+    protoV2?.addEventListener('click', () => {
+      protoV2.classList.add('active');
+      protoV1?.classList.remove('active');
+      gridV2?.classList.remove('hidden');
+      gridV1?.classList.add('hidden');
+    });
+
+    protoV1?.addEventListener('click', () => {
+      protoV1.classList.add('active');
+      protoV2?.classList.remove('active');
+      gridV1?.classList.remove('hidden');
+      gridV2?.classList.add('hidden');
+    });
+
+    const lang = () => localStorage.getItem('cloudram-lang') || 'es';
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ram = (btn as HTMLElement).dataset.ram || '16';
+        startDownload(parseInt(ram));
+      });
+    });
+
+    function startDownload(gb: number) {
+      const totalMB = gb * 1024;
+      const l = lang();
+      
+      // Reset
+      if (progressContainer) progressContainer.classList.remove('hidden');
+      if (completeSection) completeSection.classList.add('hidden');
+      if (progressBar) progressBar.style.width = '0%';
+      if (percentText) percentText.textContent = '0%';
+      if (titleText) titleText.textContent = l === 'es' 
+        ? `Descargando ${gb} GB de RAM...`
+        : `Downloading ${gb} GB of RAM...`;
+      if (totalText) totalText.textContent = totalMB.toString();
+
+      modal?.classList.remove('hidden');
+
+      let progress = 0;
+      const interval = setInterval(() => {
+        const increment = Math.random() * 3 + 0.5;
+        progress = Math.min(progress + increment, 100);
+        
+        if (progressBar) progressBar.style.width = `${progress}%`;
+        if (percentText) percentText.textContent = `${Math.floor(progress)}%`;
+        
+        const currentMB = Math.floor((progress / 100) * totalMB);
+        const statText = modal?.querySelector('.dl-stat');
+        if (statText) {
+          statText.textContent = `${currentMB} MB / ${totalMB} MB`;
+        }
+        
+        const speed = (Math.random() * 200 + 300).toFixed(2);
+        if (speedText) speedText.textContent = `${speed} MB/s`;
+
+        if (progress >= 100) {
+          clearInterval(interval);
+          setTimeout(() => {
+            if (progressContainer) progressContainer.classList.add('hidden');
+            if (completeSection) completeSection.classList.remove('hidden');
+            if (completeTitle) completeTitle.textContent = l === 'es' 
+              ? 'Â¡Descarga completada!' 
+              : 'Download complete!';
+            if (completeText) completeText.textContent = l === 'es'
+              ? `Se han instalado ${gb} GB de RAM en tu computador. Reinicia para aplicar los cambios.`
+              : `${gb} GB of RAM have been installed on your computer. Restart to apply changes.`;
+          }, 500);
+        }
+      }, 100);
+    }
+
+    closeBtn?.addEventListener('click', () => {
+      modal?.classList.add('hidden');
+    });
+
+    modal?.querySelector('.dl-modal-backdrop')?.addEventListener('click', () => {
+      modal?.classList.add('hidden');
+    });
+  });
+</script>

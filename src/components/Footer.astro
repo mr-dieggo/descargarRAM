@@ -1,0 +1,185 @@
+---
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon">
+            <svg viewBox="0 0 32 32" fill="none">
+              <rect x="4" y="14" width="24" height="12" rx="2" stroke="currentColor" stroke-width="2"/>
+              <rect x="8" y="18" width="4" height="4" rx="0.5" fill="currentColor" opacity="0.7"/>
+              <rect x="14" y="18" width="4" height="4" rx="0.5" fill="currentColor" opacity="0.7"/>
+              <rect x="20" y="18" width="4" height="4" rx="0.5" fill="currentColor" opacity="0.7"/>
+              <path d="M16 6L20 14H12L16 6Z" fill="currentColor" opacity="0.5"/>
+              <path d="M16 3V6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="footer-logo-text">Cloud<span class="highlight">RAM</span></span>
+        </div>
+        <p class="footer-tagline" data-i18n="footer.tagline">Descargando el futuro, un megabyte a la vez.</p>
+      </div>
+      <div class="footer-stats">
+        <div class="stat">
+          <span class="stat-number">1,337,420</span>
+          <span class="stat-label" data-i18n="footer.downloads">Descargas</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">69 TB</span>
+          <span class="stat-label" data-i18n="footer.ramServed">RAM servida</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">420</span>
+          <span class="stat-label" data-i18n="footer.countries">Países</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-disclaimer">
+      <p data-i18n="footer.disclaimer">⚠️ Disclaimer: Este sitio es una broma. No es posible descargar RAM. Por favor, no intente esto en casa, en el trabajo, ni en ningún lugar del universo conocido.</p>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">
+        &copy; 2026 Cloud RAM™ — <span data-i18n="footer.rights">Todos los derechos reservados (y algunos inventados).</span>
+      </p>
+      <p class="footer-made" data-i18n="footer.madeWith">Hecho con 🧠 y RAM descargada.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--bg-primary);
+    border-top: 1px solid var(--border-color);
+    padding: 4rem 0 2rem;
+  }
+
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-brand {
+    max-width: 400px;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-logo-icon {
+    width: 32px;
+    height: 32px;
+    color: var(--accent-primary);
+  }
+
+  .footer-logo-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .footer-logo-text {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .footer-logo-text .highlight {
+    color: var(--accent-primary);
+  }
+
+  .footer-tagline {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+
+  .footer-stats {
+    display: flex;
+    gap: 2.5rem;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.25rem;
+  }
+
+  .footer-disclaimer {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .footer-disclaimer p {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .footer-copy {
+    color: var(--text-tertiary);
+    font-size: 0.8rem;
+  }
+
+  .footer-made {
+    color: var(--text-tertiary);
+    font-size: 0.8rem;
+  }
+
+  @media (max-width: 768px) {
+    .footer {
+      padding: 3rem 0 1.5rem;
+    }
+
+    .footer-top {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .footer-stats {
+      gap: 1.5rem;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+</style>
